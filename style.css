@@ -1,0 +1,452 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #000000;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+}
+
+/* ============ HEADER & NAVIGATION ============ */
+
+header {
+  border-bottom: 1px solid #000000;
+  padding: 40px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.header-left h1 {
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.header-left .subtitle {
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: #666666;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-info {
+  text-align: right;
+  font-size: 12px;
+}
+
+.user-name {
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+/* ============ AUTHENTICATION ============ */
+
+#auth-container {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.auth-button {
+  padding: 10px 20px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  color: #000000;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-button:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.auth-button:active {
+  transform: scale(0.98);
+}
+
+#logout-btn {
+  display: none;
+}
+
+/* ============ MAIN CONTAINER ============ */
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px;
+}
+
+/* ============ STORY CREATION SECTION ============ */
+
+.create-story-section {
+  margin-bottom: 80px;
+  display: none;
+}
+
+.create-story-section.active {
+  display: block;
+}
+
+.story-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#story-input {
+  width: 100%;
+  padding: 16px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  border: 1px solid #e0e0e0;
+  background-color: #fafafa;
+  color: #000000;
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+#story-input::placeholder {
+  color: #999999;
+}
+
+#story-input:focus {
+  outline: none;
+  border-color: #000000;
+  background-color: #ffffff;
+}
+
+.post-button {
+  padding: 12px 24px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: fit-content;
+}
+
+.post-button:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.post-button:active {
+  transform: scale(0.98);
+}
+
+/* ============ STORIES FEED ============ */
+
+#stories-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.story-node {
+  margin-left: 0;
+  padding: 0;
+  animation: fadeIn 0.3s ease;
+}
+
+.story-node.branch-level-1 {
+  margin-left: 40px;
+}
+
+.story-node.branch-level-2 {
+  margin-left: 80px;
+}
+
+.story-node.branch-level-3 {
+  margin-left: 120px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.story-card {
+  border-left: 1px solid #000000;
+  padding: 20px 0 20px 20px;
+  position: relative;
+}
+
+.story-card::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: #000000;
+  border-radius: 50%;
+  left: -5px;
+  top: 24px;
+}
+
+.story-text {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  margin-bottom: 12px;
+  color: #000000;
+}
+
+.story-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #666666;
+  margin-bottom: 16px;
+}
+
+.story-author {
+  font-weight: 400;
+}
+
+.story-timestamp {
+  font-weight: 300;
+}
+
+.story-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.branch-button, .entangle-button {
+  padding: 8px 16px;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  color: #000000;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.branch-button:hover, .entangle-button:hover {
+  border-color: #000000;
+}
+
+.branch-button:active, .entangle-button:active {
+  transform: scale(0.98);
+}
+
+.entangle-count {
+  font-size: 10px;
+  color: #666666;
+  margin-left: 4px;
+}
+
+/* ============ BRANCH INPUT FORM ============ */
+
+.branch-input-container {
+  display: none;
+  margin-top: 16px;
+  padding: 16px;
+  background-color: #fafafa;
+  border: 1px solid #e0e0e0;
+}
+
+.branch-input-container.active {
+  display: block;
+}
+
+.branch-input {
+  width: 100%;
+  padding: 12px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  border: 1px solid #e0e0e0;
+  background-color: #ffffff;
+  color: #000000;
+  min-height: 80px;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+
+.branch-input:focus {
+  outline: none;
+  border-color: #000000;
+}
+
+.branch-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.branch-submit, .branch-cancel {
+  padding: 8px 16px;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: 1px solid #cccccc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.branch-submit {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.branch-submit:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.branch-cancel {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.branch-cancel:hover {
+  border-color: #000000;
+}
+
+/* ============ EMPTY STATE ============ */
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999999;
+}
+
+.empty-state-title {
+  font-size: 16px;
+  font-weight: 300;
+  margin-bottom: 12px;
+}
+
+.empty-state-text {
+  font-size: 12px;
+  font-weight: 300;
+}
+
+/* ============ LOGIN PAGE ============ */
+
+#login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+#login-page.hidden {
+  display: none;
+}
+
+.login-container {
+  text-align: center;
+}
+
+.login-title {
+  font-size: 48px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  font-weight: 300;
+  color: #666666;
+  margin-bottom: 60px;
+  letter-spacing: 1px;
+}
+
+#google-signin-btn {
+  padding: 14px 32px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#google-signin-btn:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* ============ RESPONSIVE DESIGN ============ */
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 30px 20px;
+    gap: 20px;
+  }
+
+  .container {
+    padding: 30px 20px;
+  }
+
+  .story-node.branch-level-1 {
+    margin-left: 20px;
+  }
+
+  .story-node.branch-level-2 {
+    margin-left: 40px;
+  }
+
+  .story-node.branch-level-3 {
+    margin-left: 60px;
+  }
+
+  .header-right {
+    flex-direction: column;
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .story-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

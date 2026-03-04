@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>reality jump</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page">
+    <div class="login-container">
+      <h1 class="login-title">reality jump</h1>
+      <p class="login-subtitle">write a story. create alternate versions. explore different paths.</p>
+      <button id="google-signin-btn">Sign In with Google</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-container" class="hidden">
+    <!-- HEADER -->
+    <header>
+      <div class="header-left">
+        <h1>reality jump</h1>
+        <p class="subtitle">write a story. create alternate versions. explore different paths.</p>
+      </div>
+      <div class="header-right">
+        <div id="auth-container">
+          <div class="user-info">
+            <div class="user-name" id="user-name"></div>
+          </div>
+          <button id="logout-btn" class="auth-button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+      <!-- CREATE STORY SECTION -->
+      <div class="create-story-section active">
+        <div class="story-input-group">
+          <textarea 
+            id="story-input" 
+            placeholder="Write a moment that could split into many realities...">
+          </textarea>
+          <button id="post-button" class="post-button">Post Universe</button>
+        </div>
+      </div>
+
+      <!-- STORIES FEED -->
+      <div id="stories-container"></div>
+
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
+
+
+
+</body>
+
+
+
+
+</html>
